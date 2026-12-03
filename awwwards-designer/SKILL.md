@@ -6,8 +6,8 @@ description: >
   editorial typography, GSAP 3.13+ / Lenis choreography, DOM-synced WebGL & GLSL
   shaders, procedural studio-lit 3D, and procedural Web Audio foley into a single
   continuous experience. Built on Astro or TanStack Start (user choice), Bun,
-  React, Tailwind CSS v4, and Lucide, with a closed-loop Playwright visual critique and
-  technical quality gate.
+  React, Tailwind CSS v4, and Lucide (functional icons only), with a closed-loop
+  Playwright visual critique and technical quality gate.
 ---
 
 # Awwwards Studio Operating System
@@ -27,7 +27,7 @@ If your design exhibits any of these, **scrap the section and redesign**:
 - Carditis (wrapping every piece of content in rounded `border` boxes with drop shadows).
 - Default AI fonts (`Inter`, `Roboto`, `Open Sans`, `System UI`, or the overused `Syne + Space Grotesk` cliché unless the user explicitly provides them).
 - Generic Tailwind SaaS palettes (`#2563eb` blue CTAs, `gray-500` on white, purple-pink AI gradient blobs).
-- Decorative icon furniture (an icon-in-a-circle above every heading). Icons carry function; editorial markers stay typographic (`↗`, `[ 01 ]`, `—`).
+- Icon furniture: decorative icons above headings or in circles, or icon-pack arrows where typographic markers (`↗`, `[ 01 ]`, `—`) or sharp geometric hairlines belong.
 - Copy-paste `y: 40, opacity: 0` fades slapped onto every block with no narrative choreography or custom easing.
 - Unlit grey-plastic Three.js primitives floating in a black void without environment reflections, fog, or color harmony.
 
@@ -48,7 +48,7 @@ Every build must hold up to **Awwwards Developer Award** inspection frame by fra
 9. **WCAG 2.2 AA Floor:** Body text ≥4.5:1, large text (≥24px or ≥18.66px bold) & UI controls/focus ≥3:1 (verified mathematically, never guessed), visible `:focus-visible`, full keyboard operability, `inert` on closed drawers, primary touch targets ≥44×44px on `pointer: coarse`.
 10. **Zero Placeholder Content:** No `lorem`, `TODO`, fake testimonials, or invented statistics. Write razor-sharp, brand-authentic editorial copy; flag facts only the client can verify with `[[CONFIRM: ...]]` in `DIRECTION.md` (never in shipped `src/`).
 11. **Zero Leaks:** Every route change tears down and re-initializes ScrollTriggers, SplitText instances, observers, and non-persistent WebGL resources cleanly. Expose `window.__awd` telemetry in dev/QA builds.
-12. **Lucide Icons Only:** `lucide-react` (TanStack Start, React islands) or `@lucide/astro` (Astro). No other icon library, no hand-drawn icon SVGs. Style them to the type system (see `art-direction.md` §4.5).
+12. **Icons, Hybrid Rule:** Editorial, brand, and spatial UI uses zero icon packs: typographic markers (`[ 01 ]`, `—`, `↗`) and geometric hairline SVGs (at most 4 primitives, `stroke-linecap="square"`, miter joins: arrows, crosshairs, `+`, sound bars). Any non-geometric functional icon (cart, search, filter, lock, eye, user) comes from Lucide exclusively (`lucide-react` / `@lucide/astro`, `strokeWidth={1.25}`). Never hand-draw complex icons. Never install a second icon library. See `art-direction.md` §4.5.
 
 ---
 

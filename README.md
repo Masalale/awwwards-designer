@@ -103,7 +103,7 @@ WebGL never blocks LCP: the HTML/CSS hero paints first, the canvas fades in afte
 | Smooth scroll | Lenis (`autoRaf: false`, `syncTouch: false`, driven by `gsap.ticker`) |
 | 3D and shaders | Three.js, custom GLSL, React Three Fiber + drei |
 | Fonts and media | Fontsource, Fontaine / Astro fonts, Sharp (AVIF/WebP) |
-| Icons | Lucide (`lucide-react` or `@lucide/astro`), styled hairline |
+| Icons | Typographic markers and geometric hairline SVGs by default; Lucide (`lucide-react` / `@lucide/astro`) for functional icons only |
 | Audio | Native Web Audio API, procedural, muted by default |
 | QA | Playwright, Lighthouse, `@axe-core/cli` |
 
@@ -113,7 +113,7 @@ WebGL never blocks LCP: the HTML/CSS hero paints first, the canvas fades in afte
 
 - **No SaaS slop**: no centered hero with two pill buttons over a 3-card grid, no `max-w-5xl` boxing, no carditis, no Inter/Roboto or Syne + Space Grotesk, no `#2563eb`
 - **Bun only**
-- **Lucide icons only**: no other icon library, no hand-drawn icon SVGs
+- **Icons**: Lucide is the only icon library and is used only for functional icons; never hand-draw complex icons
 - **Context7 before any library integration**
 - **Compositor-first motion**: `transform` and `opacity` by default, never `transition: all` or layout properties
 - **`min-height: 100vh` then `100dvh`** on full-screen sections
