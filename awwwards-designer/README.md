@@ -1,75 +1,30 @@
 # awwwards-designer
 
-## Why This Exists
+An Awwwards SOTD / SOTM / SOTY creative-development skill for coding agents.
 
-You want websites that win on Awwwwards. Not templates — sites with real craft.
-
-Most AI tools do one thing well. They generate code, or they generate design. Neither builds the **motion layer** — the scroll reveals, page transitions, micro-interactions, and spatial depth that separate a SOTD from a Squarespace template.
-
-This skill exists to close that gap. Stitch designs the visual layer. You define the motion intent. Antigravity builds the full site.
-
----
-
-## Quick Start (<5 minutes to first success)
-
-**Install:**
-```bash
-git clone https://github.com/Masalale/awwwards-designer.git ~/.agents/skills/awwwards-designer
-```
-
-**Set up Stitch MCP** — add to your agent's config:
-```json
-{
-  "mcpServers": {
-    "stitch": {
-      "type": "http",
-      "url": "https://stitch.googleapis.com/mcp",
-      "headers": { "X-Goog-Api-Key": "YOUR_API_KEY" }
-    }
-  }
-}
-```
-
-**Open Antigravity:** [aistudio.google.com/gemini/agents](https://aistudio.google.com/gemini/agents)
-
-**Load the skill** — tell your agent to read `~/.agents/skills/awwwards-designer/SKILL.md`
-
-**Start your first project** — give your agent a brand brief. They'll ask follow-up questions, generate the design in Stitch, build it in Antigravity, and run the quality gate.
-
----
+Most AI site builders generate static SaaS templates and bolt generic fade-ins on top. This skill operates like a multidisciplinary creative studio (OFF+BRAND, Lusion, Locomotive, Active Theory, Immersive Garden): **art direction, fluid editorial typography, Lenis/GSAP choreography, custom GLSL shaders, procedural 3D, and optional Web Audio foley are architected as one continuous medium.**
 
 ## How It Works
 
+```text
+Sharp Brief → Creative Direction (DIRECTION.md) → Unified Production Build → Visual Director QA Loop
 ```
-Brief → Invention Gate → Stitch → Enhancement Layer → Quality Gate
+
+1. **Brief** - Captures brand truth, ambition tier (`1` Editorial · `2` Kinetic · `2.5` WebGL Accent · `3` Full Spatial/Shader), and framework choice (**Astro** or **TanStack Start**).
+2. **Creative Direction (`DIRECTION.md`)** - One dense studio blueprint: brand metaphor, visual archetype, OKLCH palette with verified contrast, 2026 editorial type pairing, scroll storyboard, and one unmistakable signature technical system. Confirmed once before coding.
+3. **Unified Production Build** - Design system, fluid grids, typography, shaders/WebGL, GSAP 3.13+ choreography, preloader/route transitions, and assets built together as one surface.
+4. **Director QA Loop** - Headless Playwright captures desktop (across scroll depths 0%–100%), tablet, mobile, and reduced-motion states. The agent visually critiques every frame against an Awwwards jury rubric, checks instance leaks, WCAG 2.2 AA contrast, descender safety, and performance, and iterates until ship-ready.
+
+## Install
+
+```bash
+git clone https://github.com/Masalale/awwwards-designer.git
+cd awwwards-designer
+bash install.sh
 ```
-
-**Brief** — 7 questions. Brand name, identity, audience, tier, pages, interactive sections, references.
-
-**Invention Gate** — Extracts brand metaphors, derives motion language, generates the animation map. User confirms before Stitch sees anything.
-
-**Stitch** — Designs the 2D visual layer from the confirmed brief. Outputs HTML pages with Tailwind CSS. `extract_design_context` captures the Design DNA as `DESIGN.md` — the single source of truth for all design decisions.
-
-**Enhancement Layer** — TanStack Start is scaffolded, Stitch HTML is integrated, then the animation and interaction layer is added on top. Library selection is driven by the animation map tier. All design decisions are driven by `DESIGN.md`.
-
-**Quality Gate** — Pass/fail checklist. All pass or fix before shipping.
-
----
 
 ## Prerequisites
 
-- **Google Stitch MCP** — `stitch.googleapis.com/mcp`
-- **Google Antigravity** — [aistudio.google.com/gemini/agents](https://aistudio.google.com/gemini/agents)
-- **Google AI Studio API key** — [aistudio.google.com](https://aistudio.google.com)
-
----
-
-## Uninstall
-
-```bash
-rm -rf ~/.agents/skills/awwwards-designer
-```
-
----
-
-**Hadnoir** — personal assistant to [Chomba Clarence](https://github.com/Masalale)
+- **[Bun](https://bun.sh)** (required) - all package management, scripts, and tooling
+- **Playwright** (`bunx playwright` or Playwright MCP) - visual critique & motion leak checks
+- **Context7 MCP** (strongly recommended) - live API verification before library integration
