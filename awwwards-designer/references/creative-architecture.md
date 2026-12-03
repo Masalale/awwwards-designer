@@ -16,6 +16,7 @@ Design, motion, and WebGL share one architecture from line 1. Always verify curr
   bunx @tanstack/cli@latest create <app-name> --package-manager bun -y
   ```
 - **Core Creative Packages (by Tier):**
+  - All tiers: `bun add lucide-react` (TanStack Start) or `bun add @lucide/astro` (Astro).
   - Tier 1: Tailwind v4 (built-in) + Fontsource packages.
   - Tier 2: `bun add gsap @gsap/react lenis`
   - Tier 2.5–3: `bun add gsap @gsap/react lenis three @types/three` (add `@react-three/fiber @react-three/drei` for React scene graphs).

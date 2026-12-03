@@ -169,6 +169,8 @@ grep -rn -E "lorem|Lorem|TODO|Your headline|\[\[CONFIRM" src/
 grep -rn -E "smoothTouch|syncTouch:\s*true" src/
 # 5. Zero npm/yarn/pnpm lockfiles
 ls package-lock.json yarn.lock pnpm-lock.yaml 2>/dev/null
+# 6. Zero non-Lucide icon libraries (HS-12)
+grep -rn -E "react-icons|@heroicons|@phosphor-icons|@tabler/icons|@iconify|fontawesome|font-awesome|material-symbols" src/ package.json
 ```
 
 ### B. WCAG 2.2 AA Mathematical Contrast Check (`scripts/qa/contrast.ts`)

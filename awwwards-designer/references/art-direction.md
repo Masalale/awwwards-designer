@@ -92,7 +92,7 @@ Never use pure `#000000`, pure `#ffffff`, or Tailwind `#2563eb` defaults. Pick *
    - *Act V (Monumental Footer):* Giant brand wordmark spanning `100%` viewport width, sticky curtain reveal from behind the final section, concise links + live local studio time.
 3. **Hairline Architecture:** Replace card borders and drop shadows with crisp `1px solid color-mix(in oklch, var(--color-ink) 14%, transparent)` structural dividers and exposed column rules.
 4. **Navigation Restraint:** Max 4–5 links. Either a minimal corner-pinned HUD (`Brand` top-left · `Index / About / Contact` · `Sound [OFF]` + `Menu` top-right) or a razor-thin `1px`-bordered header bar. Never clutter with search bars, login buttons, or dropdown mega-menus unless the brief explicitly demands commerce/app flows.
-5. **Custom Hairline Glyphs Over Icon Packs:** Use bespoke minimal inline SVGs (`stroke-width="1"`, `vector-effect="non-scaling-stroke"`) and typographic markers (`↗`, `↘`, `—`, `[ 01 ]`, `+`) for editorial UI. Only install `lucide-react` / `@lucide/astro` when an app-heavy interface (commerce cart, dashboard, filter controls) genuinely needs standard UI icons - and never mix multiple icon libraries.
+5. **Lucide, Styled as Hairline:** Every UI icon comes from Lucide (`lucide-react` or `@lucide/astro`, HS-12), never another library or a hand-drawn icon SVG. Tune it to the type: thin stroke (`strokeWidth={1.25}` with `nonScalingStroke`), `size` matched to the adjacent text's cap height, `currentColor` ink. Icons carry function (menu, close, sound, play, carousel arrows, form states); editorial markers stay typographic (`↗`, `↘`, `—`, `[ 01 ]`, `+`). Bespoke SVG illustrations, diagrams, and emblems are not icons and remain encouraged.
 
 ---
 
