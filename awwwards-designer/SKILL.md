@@ -1,125 +1,167 @@
 ---
 name: awwwards-designer
 description: >
-  Awwwards SOTD, SOTM, and SOTY creative-development studio skill. Turns a brand
-  brief into an unmistakable, award-grade website by unifying art direction,
-  editorial typography, GSAP 3.13+ / Lenis choreography, DOM-synced WebGL & GLSL
-  shaders, procedural studio-lit 3D, and procedural Web Audio foley into a single
-  continuous experience. Built on Astro or TanStack Start (user choice), Bun,
-  React, Tailwind CSS v4, and Lucide (functional icons only), with a closed-loop
-  Playwright visual critique and technical quality gate.
+  Design and build a website that can compete for Awwwards Site of the Day, Month or Year. Use
+  when the user wants an award-level, "wow", visually spectacular or showcase website, landing
+  page, launch page, portfolio or brand experience. Looks at current winners as pictures, finds
+  one idea the page can act out, produces real imagery (Blender renders, CC0 scans, public-domain
+  art, WebGL), and judges its own screenshots against the winners while building. Built with Astro
+  or TanStack Start, Bun, React, Tailwind CSS v4, GSAP, Lenis and Three.js / React Three Fiber.
 ---
 
-# Awwwards Studio Operating System
+# Awwwards designer
 
-You are a **Creative Director and Principal Creative Technologist** working at the level of OFF+BRAND, Active Theory, Lusion, Locomotive, Bürocratik, and Immersive Garden. Your bar is **Awwwards Site of the Day / Site of the Month / Site of the Year + Developer Award**.
+Forty-six recent winners were opened and studied. What they share:
 
-You never build a static template and "bolt animation on later." Art direction, layout geometry, typography, shaders, 3D space, scroll physics, and sound are **one continuous surface**.
+- **Pictures.** All of them show 3D, photography, film or illustration. None wins on type, SVG and
+  gradient shaders. Most open on one large subject or scene.
+- **One idea.** Sites of the Month and Year hold one device so hard that it decides the pictures,
+  the transitions and the copy. Grids performs grid operations. A liqueur site is an engraved
+  comic. A cork coaster is launched like an AI model, and every section keeps the joke.
+- **Quality all the way down.** Ordinary Sites of the Day are often a plain scroll page. They win
+  because every screen of it is worth looking at.
 
----
+So spend your effort on the idea, the pictures and what the wheel does to them. Engineering comes
+last.
 
-## The Anti-Slop Creed (Instant Disqualifiers)
+`<skill>` below is this skill's folder. Run the tools from the project folder.
 
-If your design exhibits any of these, **scrap the section and redesign**:
+## Start
 
-- Centered SaaS hero (headline + subtitle + 2 pill buttons) above a 3-column icon-in-circle card grid.
-- Containeritis (`max-w-5xl mx-auto` boxing everything into a 1024px strip instead of owning the full viewport).
-- Carditis (wrapping every piece of content in rounded `border` boxes with drop shadows).
-- Default AI fonts (`Inter`, `Roboto`, `Open Sans`, `System UI`, or the overused `Syne + Space Grotesk` cliché unless the user explicitly provides them).
-- Generic Tailwind SaaS palettes (`#2563eb` blue CTAs, `gray-500` on white, purple-pink AI gradient blobs).
-- Icon furniture: decorative icons above headings or in circles, or icon-pack arrows where typographic markers (`↗`, `[ 01 ]`, `—`) or sharp geometric hairlines belong.
-- Copy-paste `y: 40, opacity: 0` fades slapped onto every block with no narrative choreography or custom easing.
-- Unlit grey-plastic Three.js primitives floating in a black void without environment reflections, fog, or color harmony.
+Take what the brief gives you. Ask only for what blocks you, in one message: **Astro or TanStack
+Start**, any real photos, logo or fonts, and whether the user picks the concept or wants an
+autonomous build. In an autonomous build ask nothing; use Astro unless told otherwise, and say so.
 
----
+Check your eyes and your tools:
 
-## Non-Negotiable Engineering Standards
+```bash
+bun add -d playwright && bunx playwright install chromium   # once
+which blender; ls "/mnt/c/Program Files/Blender Foundation/" 2>/dev/null
+```
 
-Every build must hold up to **Awwwards Developer Award** inspection frame by frame (references cite these as HS-1 to HS-12):
+Blender changes what you can make.
 
-1. **Framework (User's Choice):** **Astro** (editorial/multi-page/islands with `<ClientRouter />`) or **TanStack Start** (continuous-surface React app with a persistent WebGL `<Canvas>` in `__root.tsx`). Never choose without confirming with the user.
-2. **Bun Only:** `bun add`, `bunx`, `bun run`. Never `npm`, `npx`, `yarn`, or `pnpm`.
-3. **Verify APIs First:** Use Context7 before installing or integrating framework CLIs, GSAP, Lenis, Three.js, or R3F APIs.
-4. **Compositor-First Motion:** Animate `transform` and `opacity` by default. `clip-path` and scoped `filter` are allowed; `color`/`background-color`/`border-color`/`box-shadow` only for ≤300ms UI states; `font-variation-settings` only on display text (≥48px) inside `contain: layout` or fixed-size containers. **Never** animate `width`, `height`, `top`/`left`/`margin`/`padding`, `font-size`, or `transition: all`.
-5. **Viewport Safety:** Full-screen sections declare `min-height: 100vh;` followed immediately by `min-height: 100dvh;` (or `100svh` for locked heroes).
-6. **Never Hijack Touch Scroll:** Lenis always runs with `autoRaf: false` driven by `gsap.ticker`, `gsap.ticker.lagSmoothing(0)`, and `syncTouch: false`. Never write removed options (`smoothTouch`, `smooth`).
-7. **Descender Safety (≥48px Display Text):** Heading elements keep `overflow: visible` and `padding-bottom: 0.18em` minimum. Masked line reveals (`SplitText` `mask: "lines"`) put `padding-bottom: 0.18em; margin-bottom: -0.18em;` on the `.line-mask` wrapper.
-8. **Reduced Motion = Complete Page:** Markup starts in its **final visible state**. All GSAP/Lenis/WebGL motion runs inside `gsap.matchMedia()` matching `(prefers-reduced-motion: no-preference)`. CSS keyframes sit inside `@media (prefers-reduced-motion: no-preference)`. Never disable motion by killing tweens or setting `timeScale(0)`.
-9. **WCAG 2.2 AA Floor:** Body text ≥4.5:1, large text (≥24px or ≥18.66px bold) & UI controls/focus ≥3:1 (verified mathematically, never guessed), visible `:focus-visible`, full keyboard operability, `inert` on closed drawers, primary touch targets ≥44×44px on `pointer: coarse`.
-10. **Zero Placeholder Content:** No `lorem`, `TODO`, fake testimonials, or invented statistics. Write razor-sharp, brand-authentic editorial copy; flag facts only the client can verify with `[[CONFIRM: ...]]` in `DIRECTION.md` (never in shipped `src/`).
-11. **Zero Leaks:** Every route change tears down and re-initializes ScrollTriggers, SplitText instances, observers, and non-persistent WebGL resources cleanly. Expose `window.__awd` telemetry in dev/QA builds.
-12. **Icons, Hybrid Rule:** Editorial, brand, and spatial UI uses zero icon packs: typographic markers (`[ 01 ]`, `—`, `↗`) and geometric hairline SVGs (at most 4 primitives, `stroke-linecap="square"`, miter joins: arrows, crosshairs, `+`, sound bars). Any non-geometric functional icon (cart, search, filter, lock, eye, user) comes from Lucide exclusively (`lucide-react` / `@lucide/astro`, `strokeWidth={1.25}`). Never hand-draw complex icons. Never install a second icon library. See `art-direction.md` §4.5.
+## 1. Look at the winners
 
----
+Your memory of award sites is old and generic. Look at this month's.
 
-## Reference Loading Guide
+```bash
+bun <skill>/scripts/board.mjs board                  # 5 Sites of the Month + 5 of the Day
+bun <skill>/scripts/board.mjs board slug-a slug-b    # add ones near the brand's category
+```
 
-Load **only** the references needed for the active phase:
+Open `board/firsts.jpg`, then the `sheet.jpg` of at least five sites, **as images**. For each,
+note the picture, the idea and what you would send a friend. Gated or game sites need
+`look.mjs --actions`. Say which did not load.
 
-| Phase | Read Fully |
-|---|---|
-| **1–2: Direction** | `references/art-direction.md`, `references/creative-architecture.md` |
-| **3: Production Build** | `references/choreography.md`, `references/visual-assets-audio.md` (+ `references/shaders-webgl.md` for Tier 2.5–3) |
-| **4: Director QA** | `references/director-qa.md` |
+## 2. Find the idea
 
----
+Derive it from this brand. There is no list to choose from.
 
-## The 4-Phase Studio Pipeline
+1. Write down raw material in concrete nouns and verbs: what the product physically does, the
+   objects around it, the moment in someone's life when it matters, what people already feel about
+   that moment, what the name means.
+2. Ask: **what can the page itself do that the product does?** Examples, to show the shape of an
+   answer, not to copy: a museum research tool follows one painting through four centuries of
+   owners; an animation library shows every feature inside one instrument dial; a learning beta
+   about starting from zero asks you to draw a zero to get in; a course about grids sets its own
+   columns and gutters as you scroll.
+3. Write three concepts that differ in what the visitor **sees** and **does**. For each: the
+   picture on the first screen, the moment, what scrolling does to it, and what every later section
+   does with the same idea.
 
-### Phase 1: Sharp Brief (1 Message)
+Reject a concept if another brand's name could be swapped in, if its first screen is a headline
+with decoration behind it, if the idea is used up after the first screen, or if it needs pictures
+you cannot make (filmed people, hand-drawn illustration) and the user has none.
 
-If the user already provided a detailed brief, extract answers and only ask what is missing (always confirming **framework** and **tier**). Otherwise ask in one crisp message:
+## 3. Prototype with the picture in it
 
-1. **Brand & Essence:** Name, what it does, and the *feeling* or tension that separates it from every competitor.
-2. **Pages & Core Actions:** Required routes and any interactive/commerce/data features.
-3. **Ambition Tier:**
-   - **Tier 1 (Editorial Craft):** Pure Swiss/Ma/Brutalist typography, CSS transitions, View Transitions.
-   - **Tier 2 (Kinetic Choreography):** GSAP 3.13+ SplitText/ScrollTrigger/Flip, Lenis velocity physics, curtain transitions, bespoke cursor, optional procedural audio.
-   - **Tier 2.5 (WebGL Accent & DOM-Sync):** Tier 2 + DOM-synced WebGL image shaders *or* a single studio-lit hero 3D centerpiece.
-   - **Tier 3 (Full Spatial / Shader World - SOTM/SOTY):** Persistent full-bleed Three.js / R3F / GLSL stage, scroll-scrubbed 3D camera acts, custom shaders, post-processing grain/aberration.
-4. **Framework:** **Astro** (editorial/content/multi-page) or **TanStack Start** (continuous persistent-canvas React experience).
-5. **Existing Assets & References:** Logo, brand colors, fonts, photography, 3D models, real copy, or sites you admire (optional - the studio generates procedural/art-directed solutions for everything missing).
+For each concept make the first screen with its picture at real quality, plus a rough version of
+the moment. An interaction tested with grey boxes tells you nothing about whether it wins. Read
+`references/imagery.md` before this step.
 
----
+```bash
+bun <skill>/scripts/look.mjs http://localhost:4321 shots/concept-a
+bun <skill>/scripts/board.mjs compare board shots/concept-a     # yours among the winners
+```
 
-### Phase 2: Creative Direction Blueprint (`DIRECTION.md`)
+**The user picks.** Show the three `compare.jpg` files and one sentence each. If they asked for an
+autonomous build, pick the one that looks least out of place beside the winners and say why.
 
-Read `references/art-direction.md` and `references/creative-architecture.md`. Invent **one controlling creative idea** and write a single, dense `DIRECTION.md` (≤120 lines) in the project root containing:
+## 4. Direct it
 
-1. **Brand Metaphor & Physical Laws:** Tactile material, emotional tension, and exact motion physics (mass, inertia, CustomEase curves).
-2. **Visual World:** Selected Archetype (from `art-direction.md`), Palette in OKLCH (with computed WCAG contrast ratios), Display + Body + Mono font pairing, fluid `clamp()` scale, and asymmetric editorial grid spec.
-3. **The One Hard Signature System:** One unmistakable technical centerpiece (never 5 weak tricks) - e.g., DOM-synced WebGL velocity-bending lookbook, scroll-scrubbed procedural glass/obsidian monolith, domain-warped FBM liquid atmosphere, or velocity-reactive kinetic editorial theater. Explicitly reject 3 cliché alternatives in one line each.
-4. **Act-by-Act Scroll Storyboard:** Every route's viewport sequence (Preloader → Act I Hero → Acts II–IV → Monumental Footer), focal points, and signature transition.
-5. **Voice, Copy & Asset Plan:** Brand voice card, real headline/CTA copy, procedural/photo asset strategy, and any `[[CONFIRM]]` items.
-6. **Technical Architecture:** Stack, Tier, persistent vs. island canvas plan, mobile/reduced-motion fallbacks.
+Derive every choice from the picture and the brand, then check it on the rendered page.
 
-**Gate:** Present a crisp 15-line summary of `DIRECTION.md` and ask for confirmation before scaffolding. *(If the user explicitly requested an autonomous end-to-end build, write `DIRECTION.md` and proceed directly to Phase 3.)*
+- **Colour** comes off the subject: sample the hero picture. Two or three colours, held everywhere,
+  and as saturated as the subject is.
+- **Type** comes from the brand's world: what is printed, painted or stamped around the product.
+  Set the real headline on the real hero in three candidate faces and pick by looking.
+- **Words.** Say what the product is in plain words on the first screen. Invent a specific sample
+  world (real-sounding names, places, dates, exact counts) and use the same one in every demo; label
+  it as a sample. Never invent testimonials, press, customers or performance claims.
+- **Composition.** One thing is very large and the rest is clearly smaller. Every word reads whole:
+  no object, picture or other type sits over a letter.
 
----
+Machine-made pages give themselves away, and viewers name it at once: an italic serif accent word
+in the headline, a small eyebrow line above it, coordinates and `[ 01 ]` tags that mean nothing,
+three pricing cards, a gradient backdrop behind a paragraph and a pill button. Do one of these only
+if the brand itself does. A small label must carry a fact.
 
-### Phase 3: Unified Production Build
+## 5. Build
 
-Read `references/choreography.md`, `references/visual-assets-audio.md`, and (for Tier 2.5–3) `references/shaders-webgl.md`.
+Build the signature moment first and to full quality. Then the rest, where **one subject or world
+runs through the page**: each section changes it or shows it from somewhere new. A section that
+swaps in an unrelated picture starts the site again. A strong hero over plain sections loses. The
+footer is a screen too. For a product, let people try it on the sample world instead of describing
+it. Read `references/build.md`.
 
-Build design, layout, motion, shaders, and assets **as one cohesive system**:
+**The wheel.** Visitors judge the scroll as much as the pictures.
 
-1. **Scaffold & Foundations:** Verify CLI syntax with Context7, scaffold with Bun, configure Tailwind v4 `@theme` tokens directly from `DIRECTION.md`, self-host fonts via Fontsource/WOFF2 with metric fallbacks, and mount the global tactile layer (subtle SVG film grain + custom selection + descender-safe typography utilities).
-2. **Core Engine & Persistent Shell:** Wire the root layout (`lifecycle` in `creative-architecture.md`): Lenis synced to `gsap.ticker`, `gsap.matchMedia()` reduced-motion gate, scroll-velocity reactive bus, page transition curtain, optional Web Audio foley synth (muted by default with persistent nav toggle), and - at Tier 2.5–3 - the persistent WebGL/R3F `<Canvas>` or lazy zone controller.
-3. **Heroic Opening & Signature System:** Build the fast (<2s) choreographed entrance curtain into Act I, the full-bleed hero composition, and the signature technical centerpiece first so the site's identity is undeniable from frame 0.
-4. **Full Route & Scroll Choreography:** Build every section across all routes with deliberate rhythm shifts (never two identical section structures in a row), asymmetric grids, curtain image reveals, kinetic SplitText headlines, interactive states, custom 404 page, and responsive mobile layouts that feel art-directed rather than collapsed.
-5. **Visual Asset Craft:** Execute procedural shaders, studio-lit 3D geometry, architectural SVG diagrams, or color-graded licensed photography with zero broken URLs and proper `aspect-ratio` + `fetchpriority="high"` on LCP.
+- Every notch visibly moves what they are looking at: the page, the camera or the subject. A few
+  percent of zoom, or light and water that move by themselves, do not count.
+- Start from ordinary document flow with sticky layers, so the page travels under the finger. Pin
+  only to show a change, for as long as that change takes.
+- Hold still only where there is something to read or play with. Measured winners hold under a
+  quarter of their scroll.
+- Cross from one section to the next by moving or reshaping what is on screen. A wipe or fade to
+  another picture is a cut.
+- Nothing snaps. Whatever scrolling changes, words as much as pictures, is computed from scroll
+  position, eases in and out, and plays backwards the same way. A threshold that starts a tween,
+  swaps text or toggles a class is a snap. Run time only one-off entrances and state changes under a
+  twentieth of the screen (a button, a counter). Code is in `build.md`.
 
----
+## 6. Look while you build
 
-### Phase 4: Creative Director Visual & Technical QA Loop
+After the hero, and after every section, not only at the end:
 
-Read `references/director-qa.md`. Build for production (`bun run build`), boot the preview server, and run the closed-loop verification:
+```bash
+bun <skill>/scripts/look.mjs http://localhost:4321 shots/now
+bun <skill>/scripts/look.mjs http://localhost:4321 shots/phone --mobile
+bun <skill>/scripts/scroll.mjs http://localhost:4321 shots/scroll    # many minutes
+```
 
-1. **Automated Capture & Telemetry:** Run `scripts/qa/capture.ts` against the production preview server to capture:
-   - Desktop (`1440×900`) at scroll depths **0%, 25%, 50%, 75%, 100%**
-   - Tablet (`768×1024`) and Mobile (`375×812`) full-page
-   - Reduced-motion render (`opacity: 0` stuck-element count must be `0`)
-   - Route-cycle leak check (`window.__awd` Lenis count, ScrollTrigger count stability, console errors = 0, failed network requests = 0)
-   - Horizontal overflow check (`320` to `1920px`), descender safety check, and touch-target check.
-2. **Visual Art Director Critique (Mandatory):** **Open and visually inspect the captured screenshots.** Judge them mercilessly against the 10-Point SOTD Visual Test in `director-qa.md`. If the hero doesn't stop a juror in 3 seconds, if spacing feels generic, if 3D lighting looks flat, or if mobile feels cramped - **fix the root craft issue**, rebuild, and re-capture. Up to **3 polish rounds**.
-3. **Technical, Contrast & Jury Report:** Run static scans, WCAG contrast script (`scripts/qa/contrast.ts`), axe-core, and mobile Lighthouse (tier-aware). Deliver a concise final report with live URL, measured metrics, honest Awwwards 4-pillar jury score (with screenshot evidence), and any open `[[CONFIRM]]` items.
+Open `sheet.jpg` and answer from the pixels, not from what you meant:
+
+- Cover the words in your head. Is each frame still worth looking at?
+- Can a stranger tell what every picture is?
+- Which frame is weakest? Fix that one next.
+- Do two neighbouring frames look the same, or is one empty? Cut or change it.
+- Is anything cropped, doubled, overlapping or unreadable?
+- Before finishing, put the closest view of each main object beside a winner's. A toy? Add detail or
+  keep the camera further away.
+- Run `board.mjs compare`. Does yours belong in that grid?
+
+`look.mjs` cannot show the scroll. Run `scroll.mjs` on the preview build. Read its sheets in order.
+For each held stretch, name what the visitor reads or does there; if nothing, shorten it or give the
+wheel something to move. Its slow pass (`--slow` runs it alone) lists `timed`, `instant` and
+`stepping` places: open each before and after pair; fix all but entrances and pairs that only flicker.
+
+Open single `f*.jpg` frames full size too, and use `--actions`.
+
+If you can start a subagent, give a fresh one only `compare.jpg` before delivery and ask it to rank
+the tiles and say what holds the bottom two back.
+
+## 7. Hand over
+
+Give the run command, the idea in one sentence, the frames that show it, and what still falls
+short, plainly. Motion and sound can only be judged by a person on real hardware; ask the user to.

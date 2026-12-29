@@ -34,3 +34,6 @@ coverage/
 
 # Project-specific
 tokens.json
+
+# Research captures: other people's work, never committed
+captures/
